@@ -1,0 +1,64 @@
+EXP 2 - FCFS_IN_C
+
+CODE - 
+#include <stdio.h>
+
+int main() {
+    int n;
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    int at[n], bt[n], ct[n], tat[n], wt[n];
+
+    // Input Arrival Times
+    printf("Enter Arrival Times:\n");
+    for (int i = 0; i < n; i++) {
+        printf("AT of P%d: ", i + 1);
+        scanf("%d", &at[i]);
+    }
+
+    // Input Burst Times
+    printf("Enter Burst Times:\n");
+    for (int i = 0; i < n; i++) {
+        printf("BT of P%d: ", i + 1);
+        scanf("%d", &bt[i]);
+    }
+
+    // FCFS starts
+    int time = 0;
+    
+    for (int i = 0; i < n; i++) {
+
+        if (time < at[i])   // CPU waits if the process hasn’t arrived
+            time = at[i];
+
+        time += bt[i];
+        ct[i] = time;       // Completion Time
+    }
+
+    // Calculate TAT & WT
+    for (int i = 0; i < n; i++) {
+        tat[i] = ct[i] - at[i];
+        wt[i]  = tat[i] - bt[i];
+    }
+
+    // Print table
+    printf("\nP\tAT\tBT\tCT\tTAT\tWT\n");
+    for (int i = 0; i < n; i++) {
+        printf("P%d\t%d\t%d\t%d\t%d\t%d\n",
+               i+1, at[i], bt[i], ct[i], tat[i], wt[i]);
+    }
+
+    return 0;
+}
+
+OUTPUT-
+
+Enter number of processes: 3
+AT: 0 1 2
+BT: 5 3 8
+
+P   AT  BT  CT  TAT WT
+P1  0   5   5   5   0
+P2  1   3   8   7   4
+P3  2   8   16  14  6

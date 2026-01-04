@@ -1,0 +1,58 @@
+EXP 5 - File management 
+
+🔹 1. Create Directory — mkdir
+
+Command:
+
+mkdir myfolder
+
+
+Expected Output:
+(No output — folder created)
+
+Verify:
+
+ls
+
+
+You will see myfolder.
+
+🔹 2. Remove Directory — rmdir
+
+Used only for empty folders.
+
+Command:
+
+rmdir myfolder
+
+
+Expected Output:
+(No output — folder deleted)
+
+🔹 3. Move/Rename File or Directory — mv
+Rename a file:
+mv old.txt new.txt
+
+Move file to folder:
+mv new.txt Documents/
+
+
+Expected Output:
+(No output if successful)
+
+🔹 4. Change Directory — cd
+
+Command:
+
+cd Documents
+
+
+Go back one directory:
+
+cd ..
+
+
+Return to home directory:
+
+cd ~
+

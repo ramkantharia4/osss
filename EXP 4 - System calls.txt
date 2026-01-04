@@ -1,0 +1,57 @@
+EXP 4 - System calls
+
+✅ 1. Create a File (open equivalent)
+
+Command:
+touch testfile.txt
+
+OR create file and open it in editor:
+nano testfile.txt
+
+Expected Output:
+
+No message (file created silently).
+Verify:
+
+ls
+
+You will see testfile.txt.
+
+✅ 2. Write to a File (write equivalent)
+Write text into a file:
+echo "Hello System Calls!" > testfile.txt
+
+Append more text:
+echo "This is Linux." >> testfile.txt
+## you can also show you have written in the file while writing in nano editor
+
+✅ 3. Read a File (read equivalent)
+Display file content:
+cat testfile.txt
+
+Expected Output:
+Hello System Calls!
+This is a sample text.
+
+
+✅ 4. Close a File (close equivalent)
+
+You don't manually close files in Linux; closing happens automatically when:
+
+You exit nano (CTRL + X)
+
+✅ 5. Delete a File (unlink equivalent)
+Command:
+rm testfile.txt
+
+Expected Output:
+File removed silently.
+
+Verify:
+
+ls
+
+testfile.txt will not appear.
+
+Force delete:
+rm -f testfile.txt

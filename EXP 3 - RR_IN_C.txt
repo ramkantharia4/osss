@@ -1,0 +1,75 @@
+EXP 3 - RR_IN_C
+
+CODE-
+#include <stdio.h>
+
+int main() {
+    int n, tq;
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    int at[n], bt[n], ct[n], tat[n], wt[n], rem[n];
+    
+    printf("Enter Arrival Times:\n");
+    for (int i = 0; i < n; i++) {
+        printf("AT of P%d: ", i + 1);
+        scanf("%d", &at[i]);
+    }
+
+    printf("Enter Burst Times:\n");
+    for (int i = 0; i < n; i++) {
+        printf("BT of P%d: ", i + 1);
+        scanf("%d", &bt[i]);
+        rem[i] = bt[i];
+    }
+
+    printf("Enter Time Quantum: ");
+    scanf("%d", &tq);
+
+    int time = 0, done;
+
+    while (1) {
+        done = 1;
+
+        for (int i = 0; i < n; i++) {
+
+            if (rem[i] > 0 && at[i] <= time) {
+                done = 0;
+
+                if (rem[i] > tq) {
+                    time += tq;
+                    rem[i] -= tq;
+                } else {
+                    time += rem[i];
+                    rem[i] = 0;
+                    ct[i] = time;   // Completion time
+                }
+            }
+        }
+
+        if (done)  
+            break;
+    }
+
+    // Calculate TAT & WT
+    for (int i = 0; i < n; i++) {
+        tat[i] = ct[i] - at[i];
+        wt[i]  = tat[i] - bt[i];
+    }
+
+    // Print table
+    printf("\nP\tAT\tBT\tCT\tTAT\tWT\n");
+    for (int i = 0; i < n; i++) {
+        printf("P%d\t%d\t%d\t%d\t%d\t%d\n", 
+               i+1, at[i], bt[i], ct[i], tat[i], wt[i]);
+    }
+
+    return 0;
+}
+
+OUTPUT-
+
+P   AT   BT   CT   TAT   WT
+P1  0    5    12   12    7
+P2  1    3    8    7     4
+P3  2    8    16   14    6

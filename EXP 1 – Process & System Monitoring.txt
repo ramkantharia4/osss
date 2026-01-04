@@ -1,0 +1,40 @@
+EXP 1 – Process & System Monitoring Commands
+
+  1. Process Monitoring Commands
+Command	Description
+ps	Shows currently running processes for the current shell/user.
+
+top	Displays real-time system processes, CPU/memory usage.
+
+htop	Improved interactive version of top (colorful, scrollable).
+
+kill	Terminates a process using its PID.
+
+
+  2. Memory Monitoring Commands
+Command	Description
+free	Displays total, used, and free physical and swap memory.
+
+vmstat	Shows system performance: processes, memory, paging, CPU activity.
+
+
+  3. File Monitoring Commands
+Command	Description
+ls	Lists files and directories.
+
+du	Shows disk usage of files and folders.
+
+df	Displays free and used disk space on filesystems.
+
+stat	Shows detailed information about a file (size, inode, permissions).
+
+
+  4. System Monitoring Commands
+Command	Description
+uptime	Shows how long the system has been running + load average.
+
+uname	Displays system information (kernel, OS, hardware).
+
+who	Shows logged-in users.
+
+watch	Runs a command repeatedly at intervals and displays output.
